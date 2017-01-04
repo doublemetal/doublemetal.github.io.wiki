@@ -129,6 +129,7 @@ function Bar() { /* .. */ }
 Bar.prototype = Object.create( Foo.prototype );
 
 var b1 = new Bar( "b1" );
+
 // relating `Foo` and `Bar` to each other
 Bar.prototype instanceof Foo; // true
 Object.getPrototypeOf( Bar.prototype ) === Foo.prototype; // true
@@ -140,4 +141,18 @@ b1 instanceof Bar; // true
 Object.getPrototypeOf( b1 ) === Bar.prototype; // true
 Foo.prototype.isPrototypeOf( b1 ); // true
 Bar.prototype.isPrototypeOf( b1 ); // true
+```
+
+`Bar.prototype instanceof Foo`
+
+<br>
+
+Introspection을 하는 방법 중에는 Duck typing라는 것도 있습니다.
+때로는 위험할 수 있지만, 효과적인 방법인 것 같습니다.
+
+like this:
+```javascript
+if (a1.something) {
+    a1.something();
+}
 ```
