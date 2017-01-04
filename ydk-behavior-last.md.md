@@ -94,8 +94,50 @@ consice methods를 사용하다가 위와 같은 이슈를 겪는 경우 그냥 
 
 ## Introspection
 
-
-
+객체가 어떤 클래스로부터 생성된 걸까요? instansOf는 뭐하는 놈일까요?
+아래 코드는 잘 실행 될 것입니다.
 
 ```javascript
+function Foo() {
+    // ...
+}
+Foo.prototype.something = function(){
+    // ...
+}
+
+var a1 = new Foo();
+
+// later
+
+if (a1 instanceof Foo) {
+    a1.something();
+}
+```
+
+`a1 instanceOf Foo` 는 a1이 Foo클래스의 인스턴스인지 확인하는 걸까요?
+Foo는 그냥 function 아닌가요? 실제로는 prototype 참조와 관련이 있습니다.
+
+<br>
+
+sample codes:
+
+```javascript
+function Foo() { /* .. */ }
+Foo.prototype...
+
+function Bar() { /* .. */ }
+Bar.prototype = Object.create( Foo.prototype );
+
+var b1 = new Bar( "b1" );
+// relating `Foo` and `Bar` to each other
+Bar.prototype instanceof Foo; // true
+Object.getPrototypeOf( Bar.prototype ) === Foo.prototype; // true
+Foo.prototype.isPrototypeOf( Bar.prototype ); // true
+
+// relating `b1` to both `Foo` and `Bar`
+b1 instanceof Foo; // true
+b1 instanceof Bar; // true
+Object.getPrototypeOf( b1 ) === Bar.prototype; // true
+Foo.prototype.isPrototypeOf( b1 ); // true
+Bar.prototype.isPrototypeOf( b1 ); // true
 ```
