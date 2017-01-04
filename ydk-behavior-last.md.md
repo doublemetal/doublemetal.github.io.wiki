@@ -5,14 +5,14 @@ original document link : https://github.com/getify/You-Dont-Know-JS/blob/master/
 
 ## Nicer Syntax
 
-- deceptively attractive을 피하라
+ES6의 클래스를 그렇게 믿을 수없이 매력적으로 만드는 더 좋은 것들 중 하나는 (왜 이것을 피하기 위해 부록 A를보십시오!) 클래스 메소드 선언을 위한 간단한 구문입니다 :
 ```javascript
 class Foo {
     methodName() { /* .. */ }
 }
 ```
 
-<br>
+ES6에서는 모든 객체 리터럴에서 간결한 메소드 선언을 사용할 수 있습니다. (콤마(,)로 구분된 object literals)
 
 ```javascript
 var LoginController = {
@@ -27,9 +27,7 @@ var LoginController = {
 };
 ```
 
-- 콤마(,)로 구분된 object literals
-
-<br>
+Use object literals & Object.setPrototype(...)
 
 ```javascript
 // use nicer object literal syntax w/ concise methods!
