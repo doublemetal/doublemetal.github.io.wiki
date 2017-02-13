@@ -40,9 +40,9 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
 
 - Root Set ?
  
- - Stack의 참조 정보 : Local variable section, Operand stack에 Object의 Reference 정보가 있는 경우 => 현재의 Thread에서 사용하고 있는 정보들이기 때문.
- - Method area > Constant pool 에 있는 Reference 정보 : Constant pool을 통해 간접적으로 Link된 Reachable object
- - 메모리에 남아 있는 Native method로 넘겨진 Object reference : JNI 형태로 현재 참조관계가 있기 때문
+ - Stack의 참조 정보 : Local Variable Section, Operand Stack에 Object의 Reference 정보가 있는 경우 => 현재의 Thread에서 사용하고 있는 정보들이기 때문.
+ - Method Area > Constant Pool 에 있는 Reference 정보 : Constant Pool을 통해 간접적으로 Link된 Reachable object
+ - 메모리에 남아 있는 Native Method로 넘겨진 Object reference : JNI 형태로 현재 참조관계가 있기 때문
  - 그림 / 이전 내용 다시 설명
 
 <br>
@@ -102,5 +102,34 @@ for(int i=0; i<9999999999999999; i++) {
 - 1번은 Reference Count를 관리하여 Reference Count가 0이 될 때마다 GC를 수행하는 것
 
  - Reference Counting Algorithm
+
+ ![example](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/rca-1.PNG)
+
+- Garbage Object 를 확인하는 작업이 너무나도 간단하다.
+- Reference Count가 0이 될 때마다 GC가 일어나기 때문에 Pause Time이 분산되어 실시간 작업에도 거의 영향을 주지 않는다.
+- 하지만, count를 관리하는 비용이 크고, Object가 Garbage가 될 때, GC가 연쇄적으로 일어날 수 있다.
+- Linked List에서 Memory Leak이 발생할 가능성이 높다.
+
+ - 순환 구조인 Linked List에서 HEAD의 참조변수가 미아가 되는 경우, 실제 Linked List는 Garbage여야 하지만, 참조가 끊기지 않기 때문에, Reference Count는 0이 되지 않고, GC도 일어나지 않음.
+
+<br>
+
+### 2
+
+<br>
+
+### 3
+
+<br>
+
+### 4
+
+<br>
+
+### 5
+
+<br>
+
+### 6
 
 <br>
