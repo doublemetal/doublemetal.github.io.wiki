@@ -93,6 +93,14 @@ for(int i=0; i<9999999999999999; i++) {
  - Generational Algorithm
  - Train Algorithm
 
+<br>
 
+### 1
+
+- Find Garbage & Remove Garbage
+- 초기의 Algorithm은 Garbage를 찾는데에 집중 => 어떻게 제거해서 Heap을 재활용하는가에 초점
+- 1번은 Reference Count를 관리하여 Reference Count가 0이 될 때마다 GC를 수행하는 것
+
+ - Reference Counting Algorithm
 
 <br>
