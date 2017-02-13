@@ -50,6 +50,8 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
  - 메모리에 남아 있는 Native Method로 넘겨진 Object reference : JNI 형태로 현재 참조관계가 있기 때문
  - 그림 / 이전 내용 다시 설명
 
+ ![Root Set](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/root-set.PNG)
+
 <br>
 <br>
 
