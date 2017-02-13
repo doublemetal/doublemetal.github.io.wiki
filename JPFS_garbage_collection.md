@@ -17,7 +17,7 @@
 
 프로그램이 자동으로 관리하는 경우(Garbage collector)
 
-`메모리 할당 -> 쓸모 없어진 혹은 사용하지 않는 객체의 메모리 해제`
+`메모리 할당 -> 쓸모 없어진 혹은 사용하지 않는 Object 의 메모리 해제`
 
 <br>
 
@@ -28,8 +28,8 @@ Heap storage for objects is reclaimed
 by an automatic storage management system(typically a garbage collector);
 objects are never explicitly deallocated.
 
-JVM 은 `가비지 컬렉터` 같은 자동화 시스템으로 객체가 저장되는 heap 메모리의 여유공간을 확보한다.
-객체의 메모리 해제는 `절대` 직접 할 수 없다.
+JVM 은 `가비지 컬렉터` 같은 자동화 시스템으로 Object가 저장되는 heap 메모리의 여유공간을 확보한다.
+Object의 메모리 해제는 `절대` 직접 할 수 없다.
 ```
 
 <br>
@@ -67,12 +67,32 @@ for(int i=0; i<9999999999999999; i++) {
 ### When do garbage collect? and how?
 
 - 메모리가 부족할 때
-- 메모리를 해제하여 Heap 메모리의 가용공간을 늘려 사용한다. => Fragmentation(단편화)이 발생하기도.
+- 메모리를 해제하여 Heap 메모리의 가용공간을 늘려 사용한다. 
+
+ => Fragmentation(단편화)이 발생하기도 한다.
+ => Fragmentation 문제를 해결하는 Algorithm 적용(Compaction?)
 
 <br>
 
 ## GC Algorithm
-- 어떤 알고리즘이 있는가 : 책에서는 기본적인 6개 알고리즘을 소개하고 있다.
+
+- Garbage Collection이 알려진 것은 Java의 영향이 크지만, 시작은 Java가 아니다.
+ 
+ - Perl, Python, PHP, .NET, Unix File System, Adobe Flash, Photoshop
+
+- 하지만, Java가 나온 후 JVM 벤더에서 자신들의 JVM에 맞도록 Algorithm도 발전
+
+- 이제부터 설명할 Algorithm들은 JVM에서 핵심적인 것들로 이 Algorithm을 바탕으로 발전된 것들이 많기 때문에 도움이 될 수 있을 것이다.
+
+- 어떤 Algorithm 이 있는가 : 
+ 
+ - Reference Counting Algorithm
+ - Mark-and-Sweep Algorithm
+ - Mark-and-Compacting Algorithm
+ - Copying Algorithm
+ - Generational Algorithm
+ - Train Algorithm
+
 
 
 <br>
