@@ -4,9 +4,12 @@
 - GC Algorithm
 
 <br>
+<br>
+<br>
 
 ## Garbage collection
 
+<br>
 <br>
 
 ### Storage(memory) management
@@ -19,6 +22,7 @@
 
 `메모리 할당 -> 쓸모 없어진 혹은 사용하지 않는 Object 의 메모리 해제`
 
+<br>
 <br>
 
 ### JVM
@@ -33,6 +37,7 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
 ```
 
 <br>
+<br>
 
 ### Garbage object : 현재 사용하고 있지 않는 Object
 
@@ -45,6 +50,7 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
  - 메모리에 남아 있는 Native Method로 넘겨진 Object reference : JNI 형태로 현재 참조관계가 있기 때문
  - 그림 / 이전 내용 다시 설명
 
+<br>
 <br>
 
 ### Memory Leak
@@ -63,6 +69,7 @@ for(int i=0; i<9999999999999999; i++) {
 ```
 
 <br>
+<br>
 
 ### When do garbage collect? and how?
 
@@ -72,6 +79,7 @@ for(int i=0; i<9999999999999999; i++) {
  => Fragmentation(단편화)이 발생하기도 한다.
  => Fragmentation 문제를 해결하는 Algorithm 적용(Compaction?)
 
+<br>
 <br>
 
 ## GC Algorithm
@@ -94,6 +102,7 @@ for(int i=0; i<9999999999999999; i++) {
  - Train Algorithm
 
 <br>
+<br>
 
 ### 1
 
@@ -113,23 +122,29 @@ for(int i=0; i<9999999999999999; i++) {
  - 순환 구조인 Linked List에서 HEAD의 참조변수가 미아가 되는 경우, 실제 Linked List는 Garbage여야 하지만, 참조가 끊기지 않기 때문에, Reference Count는 0이 되지 않고, GC도 일어나지 않음.
 
 <br>
+<br>
 
 ### 2
 
+<br>
 <br>
 
 ### 3
 
 <br>
+<br>
 
 ### 4
 
+<br>
 <br>
 
 ### 5
 
 <br>
+<br>
 
 ### 6
 
+<br>
 <br>
