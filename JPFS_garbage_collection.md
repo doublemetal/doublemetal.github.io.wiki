@@ -161,7 +161,7 @@ class Leak {
 - Fragmentation 극복 => Compaction(Sweep)
 - Compaction : Live Object를 메모리에 차곡차곡 다시 적재하는 작업
 
- ![compaction](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/compaction.jpg)
+![compaction](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/compaction.jpg)
 
 <br>
 <br>
@@ -177,7 +177,9 @@ class Leak {
 
 - Sliding이 제일 좋다.
 - Compaction 시에 Handle 자료구조를 사용할 수도 있다.
+
 ![markPhase](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/markPhase.jpg)
+
 ![compactionPhase](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/compactionPhase.jpg)
 
 - 장점 : Fragmentation이 최소화 되어 메모리 공간을 효율적으로 사용
@@ -207,10 +209,60 @@ class Leak {
 
 ### 5
 
+- 대부분의 프로그램에서 생성되는 대다수의 Object는 생성된 지 얼마 되지 않아 Garbage가 된다.
+- 간혹 오래 사는 녀석도 분명히 있다.
+- Copying Algorithm에서 발전 => Active, Inactive => Age별로 Heap을 나눔
+- Youngest Generation Sub Heap에 Object 할당 => 나이를 먹음(Age에 맞는 Sub Heap으로 이동) ... => Oldest Generation Sub Heap
+ - Promotion : Age가 임계값을 넘어 다음 Generation으로 Copy되는 것
+
+![Generation](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/generational.jpg)
+
+- Mark Phase에서 Dead, Live, Matured 상태 구별
+ - Promotion될 정보의 Age가 되지 않은 Live Object는 Age를 하나 추가함
+- `Generational Algorithm`
+
 <br>
 <br>
 
 ### 6
 
+- `Train Algorithm(Incremental Algorithm)`
+- Suspend를 줄이려는 노력에서 탄생
+- Heap을 쪼개서 => Memory Block => Block 단위로 GC 수행(Mark Phase, Copy Phase)
+- Block에 대해서만 Suspend가 발생 => 분산으로 전체 Pause Time을 줄이는 아이디어
+
+- Train(Car1, Car2, Car3, ... Car(n)) => Car는 고정크기의 Memory Block
+- Add Train or Add Car 
+- Remember Set : Car 외부에서의 참조를 기억
+
+![Train](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/train.jpg)
+
+- Remember Set의 효능
+ - Copy나 Compaction으로 Object가 다른 Train이나 Car 이동하게 되었을 때 Remember Set이 있으면, 쉽게 Reference를 업데이트 할 수 있음
+ - 이게 없으면.. 최악의 경우 Root Set과 Object의 Reference를 모두 찾아 다녀야 할 수도 있다.
+- Write Barrier : Object를 참조하게 되는 경우, 참조할 대상이 같은 Car에 있는 녀석이 아니라면, 해당 Car의 Remember Set에 기록
+ - 이벤트 프로그램 또는 트리거
+ - Car1 A -> Car2 C => Car2{A}
+
+- Train Algorithm은 Suspend 시간을 쪼개서, 한 번의 긴 Suspend는 피할 수 있겠으나, 시간을 총합하면 다른 Algorithm에 비해 더 긴 시간일 수도 있다.
+
 <br>
 <br>
+
+### Adaptive Algorithm
+
+- 특정 Algorithm이 아님
+- Heap의 현재 상황에 맞게 적절한 Algorithm을 적용하는 것 또는 Heap Sizing을 자동화하는 방법
+- Hotspot JVM : Ergonomics, Adaptive Option
+- IBM JVM : Tiling
+
+
+## End
+
+지금까지 살펴본 여러 Algorithm은 이전의 Algorithm을 보완하면서 진행되어 온 것을 알 수 있다.
+
+하지만 어떤 Algorithm이라 하더라도 모두 Trade Off 관계가 있기 때문에 Application이나 사용자 패턴에 따를
+
+적절한 Algorithm의 선택이 중요하다. 
+
+이제 이러한 기본적인 Algorithm을 바탕으로 Hotspot JVM과 IBM JVM에서는 어떤 식으로 Garbage Collector들이 구현이 되어 있는지 살펴보자.
