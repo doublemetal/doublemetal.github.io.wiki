@@ -58,15 +58,28 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
 ### Memory Leak
 
 - Reachable But not Live 
-- 그림과 함께 설명
+
+![ReachableObject](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/garbage-object-reachable.jpg)
 
 ```php
-List<String> list = new ArrayList<>();
-list = new ArrayList<>();
+class Main {
+    public static void main (String[] args) {
+        Leak leak = new Leak();
+        for(int i=0; i<99999999; i++) {
+            leak.addList(i);
+            leak.removeStr(i);
+        }
+}
+class Leak {
+    List<String> list = new ArrayList<>();
+    public void addList(int number) {
+        list.add("Count number : " + number);
+    }
 
-for(int i=0; i<9999999999999999; i++) {
-    list.add("This is a test(" + i + ")"); // Where are you going?
-    list.remove(0);
+    public void removeStr(int i) {
+        Object obj = list.get(i);
+        obj = null; // ???
+    }
 }
 ```
 
