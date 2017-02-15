@@ -43,7 +43,7 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
 
 - Root Set과 어떤 식으로든 Reference 관계가 있다면 Reachable object => 현재 사용하고 있는 Object로 간주
 
-- Root Set ?
+- ?
  
  - Stack의 참조 정보 : Local Variable Section, Operand Stack에 Object의 Reference 정보가 있는 경우 => 현재의 Thread에서 사용하고 있는 정보들이기 때문.
  - Method Area > Constant Pool 에 있는 Reference 정보 : Constant Pool을 통해 간접적으로 Link된 Reachable object
@@ -124,7 +124,7 @@ class Leak {
 - 초기의 Algorithm은 Garbage를 찾는데에 집중 => 어떻게 제거해서 Heap을 재활용하는가에 초점
 - 1번은 Reference Count를 관리하여 Reference Count가 0이 될 때마다 GC를 수행하는 것
 
- - Reference Counting Algorithm
+ - `Reference Counting Algorithm`
 
  ![example](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/rca-1.PNG)
 
@@ -142,10 +142,16 @@ class Leak {
 
 - Reference Counting Algorithm의 단점 극복
 - Root Set에서 Reference를 추적하는 방식 > 효과적인 Garbage Detection  => Detection에 자주 사용됨
-- Mark Pahse : Object header(flag), Bitmap Table로 marking
-- Sweep Phase
+- Mark Phase : Object header(flag), Bitmap Table로 marking
+- Sweep Phase : Mark Phase 후 바로 시작, marking되지 않은 Object를 모두 지움 => marking 초기화
 
-- Mark and Sweep Algorithm(Tracing Algorithm)
+![makAndSweep](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/makAndSweep.jpg)
+
+- Reference 관계의 변경 시에 부가적인 작업(Counting)을 하지 않기 때문에 속도 향상
+- GC 중 Heap 사용이 제한됨 => Mark 작업의 정확성 및 Memory Corruption(잘못된 주소 참조 등)을 방지하기 위함
+ - 프로그램이 잠깐 멈추는 현상(Suspend, HotspotJVM의 Stop the world) 발생
+- Fragmentation : Sweep Phase 후 가용한 공간이 듬성듬성 생기는 것 => OOM 발생 가능
+- `Mark and Sweep Algorithm(Tracing Algorithm)`
 
 <br>
 <br>
