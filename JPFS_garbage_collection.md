@@ -158,10 +158,49 @@ class Leak {
 
 ### 3
 
+- Fragmentation 극복 => Compaction(Sweep)
+- Compaction : Live Object를 메모리에 차곡차곡 다시 적재하는 작업
+
+ ![compaction](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/compaction.jpg)
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+:Compaction 방식
+- Arbirary : 무작위 방식
+- Lenear : 메모리 참조 순서
+- Sliding : 메모리 할당 순서
+
+- Sliding이 제일 좋다.
+- Compaction 시에 Handle 자료구조를 사용할 수도 있다.
+![markPhase](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/markPhase.jpg)
+![compactionPhase](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/compactionPhase.jpg)
+
+- 장점 : Fragmentation이 최소화 되어 메모리 공간을 효율적으로 사용
+ - Compaction 이후 Reference를 업데이트할 때의 Overhead 가능성 => 모든 Object Access
+- Mark Phase, Compaction Phase 모두 Suspend 발생
+- 'Mark and Compaction Algorithm'
+
 <br>
 <br>
 
 ### 4
+
+- Fragmentation 이슈 해결을 위해 나온 Algorithm
+- Heap => Active, Inactive
+ - Active에만 Object 할당 가능
+ - Active가 꽉 차면, GC 수행 => GC 후에 Active가 Free memory가 되면, 영역을 뒤바꿈(Scavenge)
+- GC => Suspend => Copy(Live Object -> Inactive) => Copy가 되면, 자연스럽게 Compaction까지 된다!
+
+![Copying](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/copying.jpg)
+
+- Fragmentation의 방지에는 효과적이지만, Heap의 절반만 사용가능
+- Suspend와 Copy Overhead는 피할 수 없다.
+- `Copying Algorithm(Stop the Copying Algorithm)`
 
 <br>
 <br>
