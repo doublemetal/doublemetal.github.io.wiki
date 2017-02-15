@@ -43,7 +43,7 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
 
 - Root Set과 어떤 식으로든 Reference 관계가 있다면 Reachable object => 현재 사용하고 있는 Object로 간주
 
-- ?
+- Root Set?
  
  - Stack의 참조 정보 : Local Variable Section, Operand Stack에 Object의 Reference 정보가 있는 경우 => 현재의 Thread에서 사용하고 있는 정보들이기 때문.
  - Method Area > Constant Pool 에 있는 Reference 정보 : Constant Pool을 통해 간접적으로 Link된 Reachable object
@@ -245,6 +245,8 @@ class Leak {
  - Car1 A -> Car2 C => Car2{A}
 
 - Train Algorithm은 Suspend 시간을 쪼개서, 한 번의 긴 Suspend는 피할 수 있겠으나, 시간을 총합하면 다른 Algorithm에 비해 더 긴 시간일 수도 있다.
+- 예제에서 A와 B를 Train 1-3이 아니라 Train 3로 옮긴 이유? : Copying Algorithm? Fragmentation?
+- http://knoxxs.github.io/programming/java/2015/05/24/garbage-collection/
 
 <br>
 <br>
@@ -256,6 +258,9 @@ class Leak {
 - Hotspot JVM : Ergonomics, Adaptive Option
 - IBM JVM : Tiling
 
+<br>
+<br>
+<br>
 
 ## End
 
