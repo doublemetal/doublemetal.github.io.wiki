@@ -48,7 +48,6 @@ Object의 메모리 해제는 `절대` 직접 할 수 없다.
  - Stack의 참조 정보 : Local Variable Section, Operand Stack에 Object의 Reference 정보가 있는 경우 => 현재의 Thread에서 사용하고 있는 정보들이기 때문.
  - Method Area > Constant Pool 에 있는 Reference 정보 : Constant Pool을 통해 간접적으로 Link된 Reachable object
  - 메모리에 남아 있는 Native Method로 넘겨진 Object reference : JNI 형태로 현재 참조관계가 있기 때문
- - 그림 / 이전 내용 다시 설명
 
  ![Root Set](https://github.com/doublemetal/doublemetal.github.io/blob/master/images/study/root-set.PNG)
 
@@ -140,6 +139,13 @@ class Leak {
 <br>
 
 ### 2
+
+- Reference Counting Algorithm의 단점 극복
+- Root Set에서 Reference를 추적하는 방식 > 효과적인 Garbage Detection  => Detection에 자주 사용됨
+- Mark Pahse : Object header(flag), Bitmap Table로 marking
+- Sweep Phase
+
+- Mark and Sweep Algorithm(Tracing Algorithm)
 
 <br>
 <br>
