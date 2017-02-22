@@ -1,3 +1,5 @@
+https://docs.qore.org/qore-0.8.12.6/modules/OracleSqlUtil/html/
+
 http://databaser.net/moniwiki/pds/OracleServer/Oracle_Hard_Parsing.pdf
 
 http://www.exemwiki.com/?p=2927
