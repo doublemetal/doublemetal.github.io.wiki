@@ -1,9 +1,18 @@
+http://databaser.net/moniwiki/pds/OracleServer/Oracle_Hard_Parsing.pdf
+
 http://www.exemwiki.com/?p=2927
+
 http://ukja.tistory.com/185
+
 http://betteratoracle.com/posts/20-how-do-i-bind-a-variable-in-list
+
 http://stackoverflow.com/questions/21008853/how-to-use-array-as-bind-variable
+
 http://www.akadia.com/services/ora_bind_variables.html
+
 http://blog.naver.com/pyungjae85/220433908232
+
+<br>
 
 @Oracle DBMS 사용 중
 
