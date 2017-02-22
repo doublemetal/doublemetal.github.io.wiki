@@ -1,3 +1,4 @@
+http://www.exemwiki.com/?p=2927
 http://ukja.tistory.com/185
 http://betteratoracle.com/posts/20-how-do-i-bind-a-variable-in-list
 http://stackoverflow.com/questions/21008853/how-to-use-array-as-bind-variable
