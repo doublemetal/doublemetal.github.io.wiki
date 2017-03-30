@@ -21,9 +21,19 @@
 
 <br>
 
+## Form Submit
+
+- form 을 사용
+- action, method, enctype 지정
+- POST 사용 가능
+- 데이터는 input 태그 생성하여 설정
+
+<br>
+
 ## Data URI Scheme
 
 - Blob(Binary Large Object) 사용 : IE 10 이상
+- data를 binray(Blob)으로 받을 수 있어야함, XmlHttpRequest의 responseType을 'blob'으로 지정하는 것은 비교적 최신 스펙(IE 10이상)
 
 <br>
 
