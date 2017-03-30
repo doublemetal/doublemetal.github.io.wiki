@@ -32,17 +32,37 @@
 
 ## Data URI Scheme
 
-- Blob(Binary Large Object) 사용 : IE 10 이상
-- data를 binray(Blob)으로 받을 수 있어야함, XmlHttpRequest의 responseType을 'blob'으로 지정하는 것은 비교적 최신 스펙(IE 10이상)
+- XmlHttpRequest, Blob : 
+```
+- data를 binray(Blob)으로 받을 수 있어야함
+- XmlHttpRequest의 responseType을 'blob'으로 지정, IE 10이상
+- javascript Blob(Binary Large Object) 사용 : IE 10 이상
+```
+
+- Data URI Scheme : IE 9 이상 지원 `data:[<MIME-type>][;charset=<encoding>][;base64],<data>`
+
 
 <br>
 
-## File Saver JS
+## File Saver JS (https://github.com/eligrey/FileSaver.js)
+
+- Data URI Scheme을 이용한 라이브러리
+- 개발자가 [BlobJS](https://github.com/eligrey/Blob.js)도 지원하여 IE 10 하위 브라우저 같은 Blob이 없는 브라우저도 사용가능 할 듯
+- ex : 아래 코드를 통해 데이터를 파일로 생성
+```javascript
+saveAs(
+    new Blob(["Hello world!"], {type:"text/plain"}) => 
+    "helloworld.txt"
+);
+```
 
 <br>
 
-## 관련 블로그
+## 관련 사이트
 
 - XmlHttpRequest : https://msdn.microsoft.com/ko-kr/library/hh673569(v=vs.85).aspx
 - 자바스크립트에서의 BLOB 객체 : [https://firejune.com/1788/자바스크립트에서의+BLOB+객체](https://firejune.com/1788/%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%97%90%EC%84%9C%EC%9D%98+BLOB+%EA%B0%9D%EC%B2%B4)
-- Data URI Scheme
+- IANA URI Scheme list : http://www.iana.org/assignments/uri-schemes/uri-schemes.xhtml
+- Data URI Scheme(RFC 2397) : https://tools.ietf.org/html/rfc2397
+- Data URI Scheme Usage : http://cocosoft.kr/364
+- Custom URI Scheme : http://nsinc.tistory.com/77
