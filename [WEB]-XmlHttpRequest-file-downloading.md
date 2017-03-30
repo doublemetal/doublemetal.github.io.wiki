@@ -51,7 +51,7 @@
 - ex : 아래 코드를 통해 데이터를 파일로 생성
 ```javascript
 saveAs(
-    new Blob(["Hello world!"], {type:"text/plain"}) => 
+    new Blob(["Hello world!"], {type:"text/plain"}),
     "helloworld.txt"
 );
 ```
