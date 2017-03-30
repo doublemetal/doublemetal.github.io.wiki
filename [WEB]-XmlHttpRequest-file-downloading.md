@@ -17,4 +17,13 @@
 
 ## Data URI Scheme
 
+- Blob(Binary Large Object) 사용 : IE 10 이상
+
 ## File Saver JS
+
+
+## 관련 블로그
+
+- XmlHttpRequest : https://msdn.microsoft.com/ko-kr/library/hh673569(v=vs.85).aspx
+- 자바스크립트에서의 BLOB 객체 : https://firejune.com/1788/%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8%EC%97%90%EC%84%9C%EC%9D%98+BLOB+%EA%B0%9D%EC%B2%B4
+- Data URI Scheme
