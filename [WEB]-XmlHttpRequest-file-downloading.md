@@ -56,6 +56,7 @@ saveAs(
 );
 ```
 - window.URL.createObjectURL() : http://ohgyun.com/446, https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL
+- Safari 이슈 : 사파리에서는 javascript로 파일을 바로 다운로드할 수 없어서 새탭을 열어서 다운로드하는 편법(?)으로 해결을 하려고 하는 것으로 보이는데.. 아직 안 된다. https://github.com/eligrey/FileSaver.js/issues/12
 
 <br>
 
