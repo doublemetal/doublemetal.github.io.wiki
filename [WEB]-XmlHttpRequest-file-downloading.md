@@ -55,6 +55,7 @@ saveAs(
     "helloworld.txt"
 );
 ```
+- window.URL.createObjectURL() : http://ohgyun.com/446, https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL
 
 <br>
 
