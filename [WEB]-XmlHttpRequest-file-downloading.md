@@ -41,6 +41,13 @@
 
 - Data URI Scheme : IE 9 이상 지원 `data:[<MIME-type>][;charset=<encoding>][;base64],<data>`
 
+```javascript
+var anchor = document.createElement("a");
+anchor.href = "data:text/plain;charset=utf-8,test";
+anchor.target = "_blank";
+anchor.download = "hello.txt";
+anchor.click();
+```
 
 <br>
 
