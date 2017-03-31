@@ -27,6 +27,7 @@
 - action, method, enctype 지정
 - POST 사용 가능
 - 데이터는 input 태그 생성하여 설정
+- form submit spec(w3c) : https://www.w3.org/TR/html5/forms.html#form-submission-algorithm
 
 <br>
 
@@ -53,7 +54,8 @@ anchor.click();
 
 ## File Saver JS (https://github.com/eligrey/FileSaver.js)
 
-- Data URI Scheme을 이용한 라이브러리
+- blob URI Scheme을 이용한 라이브러리
+- blob URLs : https://w3c.github.io/FileAPI/#url
 - 개발자가 [BlobJS](https://github.com/eligrey/Blob.js)도 지원하여 IE 10 하위 브라우저 같은 Blob이 없는 브라우저도 사용가능 할 듯
 - ex : 아래 코드를 통해 데이터를 파일로 생성
 ```javascript
