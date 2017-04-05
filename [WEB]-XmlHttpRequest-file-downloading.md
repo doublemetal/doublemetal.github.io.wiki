@@ -77,3 +77,4 @@ saveAs(
 - Data URI Scheme(RFC 2397) : https://tools.ietf.org/html/rfc2397
 - Data URI Scheme Usage : http://cocosoft.kr/364
 - Custom URI Scheme : http://nsinc.tistory.com/77
+- Blob URL : https://taegon.kim/archives/5078
