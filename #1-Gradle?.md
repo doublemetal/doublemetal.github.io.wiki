@@ -1,18 +1,23 @@
 # 1 주차
 
-- 마크 / 점유율
-- 오늘 강의 범위
-- 정의, 장점, 단점, 비교
+마크 / 점유율
 
-ant task, build script, maven repository 사용 가능
-Build tool : .java -> .class ^^, dependency
-make -> ant(생긴 거만 간단히!) -> maven(소놀 거 가져오자) -> gradle(ntree)
-1-4 빌드 툴의 진화와 그레이들의 위치
+오늘 강의 범위
 
-- ntree
-- 빌드툴의 맹점 : maven, gradle, 초기에 설정할 때 외에는 손댈 일이 거의 없다 => 만든 사람 외에 건드릴 수 있는 사람이 극히 적음, 자주 쓰지는 않으니 사용법을 잊기도.. => 이번 기회에 익혀보자 => 썩기 전에 냉장고에 보관...
-- Wrapper : gradlew, 편하다, 다른 툴의 wrapper 는 뭐가 있을까?
-- 
+정의, 장점, 단점, 비교
+
+- ant task, build script, maven repository 사용 가능
+
+- Build tool : .java -> .class ^^, dependency
+
+- make -> ant(생긴 거만 간단히!) -> maven(소놀 거 가져오자) -> gradle(ntree)
+
+- 1-4 빌드 툴의 진화와 그레이들의 위치
+
+ntree
+빌드툴의 맹점 : maven, gradle, 초기에 설정할 때 외에는 손댈 일이 거의 없다 => 만든 사람 외에 건드릴 수 있는 사람이 극히 적음, 자주 쓰지는 않으니 사용법을 잊기도.. => 이번 기회에 익혀보자 => 썩기 전에 냉장고에 보관...
+Wrapper : gradlew, 편하다, 다른 툴의 wrapper 는 뭐가 있을까?
+
 
 
 
