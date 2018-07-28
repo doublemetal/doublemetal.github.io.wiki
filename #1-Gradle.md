@@ -7,6 +7,8 @@ Build tool (or System) => Compile / Library
 .
 ## 강의 범위
 
+- 빌드툴의 맹점 : 초기에 설정할 때 외에는 손댈 일이 거의 없어서 만든 사람 외에 건드릴 수 있는 사람이 극히 적음. 변경이 적으니 사용법을 잊기도 한다.
+
 .
 ## https://gradle.org
 
@@ -17,8 +19,6 @@ Google trend : https://trends.google.com/trends/explore?cat=5&date=2018-06-28%20
 Enterprice : https://gradle.com, Build scan(빌드를 분석해서 보여줌, 웹링크생성, 괜찮은 건가..), Build cache (빌드속도향상)
 
 Remote cache (일반 버전도 셋팅 가능, locale cache 는 3.5 버전부터 제공)
-
-Gradle wrapper : gradlew, 
 
 Reuse : ant (task, build script), maven repository 사용 가능
 
@@ -34,9 +34,11 @@ Build tools :
 
 - 1-4 빌드 툴의 진화와 그레이들의 위치 / 진화 과정
 
-- Multi projects
+Gradle wrapper : gradlew,
 
-- Maven V.S Gradle : 
+Multi projects
+
+Maven V.S Gradle : 
 
 https://www.trustradius.com/compare-products/apache-maven-vs-gradle
 
@@ -45,10 +47,6 @@ http://www.holaxprogramming.com/2017/07/04/devops-gradle-is-faster-than-maven/
 
 .
 ## ntree
-
-.
-## 빌드툴의 맹점 : maven, gradle, 초기에 설정할 때 외에는 손댈 일이 거의 없다 => 만든 사람 외에 건드릴 수 있는 사람이 극히 적음, 자주 쓰지는 않으니 사용법을 잊기도.. => 이번 기회에 익혀보자 => 썩기 전에 냉장고에 보관...
-
 
 
 
