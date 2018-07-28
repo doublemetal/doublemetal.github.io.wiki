@@ -1,8 +1,18 @@
 # 1 주차
 
-## https://gradle.org / 점유율
+## Gradle
+
+Build tool (or System) => Compile / Library
+
+.
+## 오늘 강의 범위
+
+.
+## https://gradle.org
 
 Gradlephant : https://twitter.com/gradlephant / 이상한 점(maven 의 시장 점유율 때문?)
+
+Google trend : https://trends.google.com/trends/explore?cat=5&date=2018-06-28%202018-07-28&q=gradle,ant,maven
 
 .
 ## 유료버전 : 
@@ -17,10 +27,6 @@ Remote cache 제공 (일반 버전도 셋팅 가능, locale cache 는 3.5 버전
 https://www.trustradius.com/compare-products/apache-maven-vs-gradle
 
 http://www.holaxprogramming.com/2017/07/04/devops-gradle-is-faster-than-maven/
-
-
-.
-## 오늘 강의 범위
 
 .
 ## 정의, 장점, 단점, 비교
