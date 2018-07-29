@@ -15,6 +15,7 @@ Build tool (or System) => Compile / Library
 
 - Gradle 개요 / 설치 / 빌드 직전까지
 
+- 예제 소스 : https://github.com/gilbutITbook/006791
 
 .
 ## 1 도입편
@@ -68,14 +69,43 @@ gradle(ntree)
 - 그루비 내장
 - GVM(the Groovy enVironment Manager) : http://gvmtool.net => Fadeout
 - SDKMAN : https://sdkman.io/install `$curl -s "https://get.sdkman.io" | bash`
+- http://leetschau.github.io/install-sdkman-on-windows-git-bash.html
 - zip : https://sourceforge.net/projects/gnuwin32/files/zip/3.0/
 - bzip2.dll : https://sourceforge.net/projects/gnuwin32/files/bzip2/1.0.5/
-- `$gradle wrapper`
+- Wrapper creation : `$gradle wrapper`
 
 
 .
 ## 3 그레이들 시작
 
+### 그루비 문법
+
+- 작은따옴표(') : 자바의 문자열과 거의 같은 용도
+- 큰따옴표(") : 문자열 내부에 $ 기호로 동적인 내용을 넣을 수 있음
+- 같은 따옴표 3개 연속 사용 : 여러 줄 표기
+- 메서드 괄호 생략 : 
+```groovy
+println //X 
+println() //O
+```
+- def / closure
+```groovy
+task hello << {
+  println 'Hello Gradle world!'
+} // << == leftShift()
+```
+
+.
+### 빌드 스크립트
+
+- build.gradle
+- `$gradle hello` => 현재 디렉토리에 있는 build.gradle 참조
+- `$gradle tasks`
+- `$gradle properties`
+- `$gradle --info / --stacktrace / --debug <task>`
+- `$gradle init --type java-library` => 교재와 다른 내용 있음
+- `$gradle build / build / clean`
+- `build/test-results` => JUnit4 가 출력하는 XML 형식의 테스트 리포트, 젠킨스 등과 연계 가능 =>  Test 실행 결과를 문서로 만들어 준다 `./build/reports`
 
 
 .
