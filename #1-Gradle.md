@@ -31,29 +31,30 @@ Remote cache (일반 버전도 셋팅 가능, locale cache 는 3.5 버전부터 
 
 Reuse : ant (task, build script), maven repository 사용 가능
 
-Build tools : 
+유연함 : 그루비, DSL, 빌드 순서 제어(의존관계 구성), Gradle wrapper(gradlew)
 
-- Make
+Multi projects : 서브 프로젝트 정의, 공통 기능 집약, 서브 프로젝트 간 의존관계 정의
 
-- ant(생긴 거만 간단히!)
+.
+### Build tools : 
 
-- maven(소놀 거 가져오자)
+1-4 빌드 툴의 진화와 그레이들의 위치 / 진화 과정
 
-- gradle(ntree)
+Make : C / Makefile
 
-- 1-4 빌드 툴의 진화와 그레이들의 위치 / 진화 과정
+ant(간단히) : 디렉토리 구조 표준 없음, 라이브러리 의존 관리 기능 없음(아이비로 해결)
 
-Gradle wrapper : gradlew,
+```xml
+코드 1-1 : https://github.com/gilbutITbook/006791/blob/master/chapter01/java-project/build.xml
+```
 
-Multi projects
+maven(소놀)
 
-Maven V.S Gradle : 
+- Maven V.S Gradle : https://www.trustradius.com/compare-products/apache-maven-vs-gradle
 
-https://www.trustradius.com/compare-products/apache-maven-vs-gradle
+- http://www.holaxprogramming.com/2017/07/04/devops-gradle-is-faster-than-maven/
 
-http://www.holaxprogramming.com/2017/07/04/devops-gradle-is-faster-than-maven/
-
-NTree
+gradle(ntree)
 
 
 .
