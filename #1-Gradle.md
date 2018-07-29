@@ -42,13 +42,17 @@ Multi projects : 서브 프로젝트 정의, 공통 기능 집약, 서브 프로
 
 Make : C / Makefile
 
-ant(간단히) : 디렉토리 구조 표준 없음, 라이브러리 의존 관리 기능 없음(아이비로 해결)
+ant : 디렉토리 구조 표준 없음, 라이브러리 의존 관리 기능 없음(아이비로 해결)
 
 ```xml
 코드 1-1 : https://github.com/gilbutITbook/006791/blob/master/chapter01/java-project/build.xml
 ```
 
-maven(소놀)
+maven
+
+```xml
+코드 1-2 https://github.com/gilbutITbook/006791/blob/master/chapter01/java-project/pom.xml
+```
 
 - Maven V.S Gradle : https://www.trustradius.com/compare-products/apache-maven-vs-gradle
 
@@ -60,6 +64,10 @@ gradle(ntree)
 .
 ## 2 설치와 설정
 
+- jDK6 이상 : 2007
+- 그루비 내장
+- GVM(the Groovy enVironment Manager) : http://gvmtool.net
+- $ gradle wrapper
 
 
 .
