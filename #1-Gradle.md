@@ -1,8 +1,12 @@
 # 1 주차
 
+.
 ## Gradle
 
 Build tool (or System) => Compile / Library
+
+사용해보셨나요?
+
 
 .
 ## 강의 범위
@@ -11,8 +15,11 @@ Build tool (or System) => Compile / Library
 
 - Gradle 개요 / 설치 / 빌드 직전까지
 
+
 .
-## https://gradle.org
+## 1 도입편
+
+https://gradle.org
 
 Gradlephant : https://twitter.com/gradlephant / 이상한 점(maven 의 시장 점유율 때문?)
 
@@ -46,24 +53,21 @@ https://www.trustradius.com/compare-products/apache-maven-vs-gradle
 
 http://www.holaxprogramming.com/2017/07/04/devops-gradle-is-faster-than-maven/
 
-
-.
-## ntree
-
+NTree
 
 
 .
-# 1 
-설치/설정/시작 : 문법, 프로젝트 생성, 빌드, gradlew
+## 2 설치와 설정
+
+
 
 .
-# 2 설치와 설정
+## 3 그레이들 시작
+
+
 
 .
-# 3 그레이들 시작
-
-.
-# 4 자바 프로젝트 빌드
+## 4 자바 프로젝트 빌드
 
 기초 : 빌드기초, 아키텍처, 설정로드, 프로젝트구성, 태스크, 파일조작, 로그
 
@@ -73,5 +77,6 @@ http://www.holaxprogramming.com/2017/07/04/devops-gradle-is-faster-than-maven/
 - 이러한 단순한 아키텍처로 인해 어떤 프로그래밍 언어 든지 자동화(빌드)할 수 있다.
 - 98p 소스셋의 특징 이해한 다음 정리
 - 자바 플러그인 기본 소스셋 : main / test
+
 
 .
