@@ -107,6 +107,20 @@ task hello << {
 - `$gradle build / build / clean`
 - `build/test-results` => JUnit4 가 출력하는 XML 형식의 테스트 리포트, 젠킨스 등과 연계 가능 =>  Test 실행 결과를 문서로 만들어 준다 `./build/reports`
 
+.
+### Gradle Daemon
+
+- gradle daemon(JVM) : 미리 프로세스를 실행시켜 놓고 재사용
+- `$gradle --daemon <task>`
+
+.
+### Gradle wrapper
+
+- Gradle install : 1명만 하면 됨
+- `$gradle wrapper`
+- gradle/wrapper/* : 부트스트랩/설정파일
+- gradlew/gradlew.bat
+- .gitingnore!
 
 .
 ## 4 자바 프로젝트 빌드
