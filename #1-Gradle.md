@@ -66,8 +66,11 @@ gradle(ntree)
 
 - jDK6 이상 : 2007
 - 그루비 내장
-- GVM(the Groovy enVironment Manager) : http://gvmtool.net
-- $ gradle wrapper
+- GVM(the Groovy enVironment Manager) : http://gvmtool.net => Fadeout
+- SDKMAN : https://sdkman.io/install `$curl -s "https://get.sdkman.io" | bash`
+- zip : https://sourceforge.net/projects/gnuwin32/files/zip/3.0/
+- bzip2.dll : https://sourceforge.net/projects/gnuwin32/files/bzip2/1.0.5/
+- `$gradle wrapper`
 
 
 .
