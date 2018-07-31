@@ -132,6 +132,7 @@ task hello << {
 - 자바 플러그인 기본 소스셋 : main / test, 소스셋별로 전용 태스크 제공
 - jcenter(https://brunch.co.kr/@nser789/1, bintray), mavenCentral
 
+.
 ### 태스크
 
 - compileJava, classes, clean, build
@@ -142,5 +143,33 @@ task hello << {
 - 규칙 및 속성 : 기본 설정 값이 있고, 필요한 경우 커스터마이징한다. 4.2.3 / 4.2.4
 - 전역변수(?) : project.docsDir
 - 지역변수(?) : project.main.java
+- 코드 4-3 테스트
+- Java 플로그인의 태스크 의존관계 : build 를 실행하면 여러가지 task 가 자동 실행된다
+- 기본규칙에서 벗어난 프로젝트는 손이 많이 간다
+
+.
+### 환경 구성 및 의존관계
+- 의존관계 그룹화 > configuration : compile, runtime, testCompile, archives, default, compileOnly(provided)
+- 직접 추가할 수 있다 => querydsl, annotationProcessor
+
+.
+- 소스셋을 추가하고 몇 가지 설정을 추가하는 경우
+
+```groovy
+sourceSets {
+  integrationTest {
+    java.srcDir file('src/intTest/java')
+  }
+}
+
+sourceSets {
+  integrationTest {
+    compileClasspath = sourceSets.main.output + configurations.testCompile
+    runtimeClasspath = output + compileClasspath + configurations.testCompile
+  }
+}
+```
+
+- 환경구성도 소스셋을 추가하면 자동으로 추가 된다 : xxxCompile, xxxRuntime
 
 .
