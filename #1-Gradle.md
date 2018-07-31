@@ -122,17 +122,25 @@ task hello << {
 - gradlew/gradlew.bat
 - .gitingnore!
 
+
 .
 ## 4 자바 프로젝트 빌드
 
-기초 : 빌드기초, 아키텍처, 설정로드, 프로젝트구성, 태스크, 파일조작, 로그
-
-- 소개 jcenter(https://brunch.co.kr/@nser789/1, bintray), mavenCentral
-- 자바 플러그인? apply 'java'
+- `apply plugin: 'java'`
 - gradle core: 전형적인 반복 작업을 자동화하기 위한 구조 / 자동화된 처리를 실행하기 위한 부품 => The Enterprice Automation Tool
 - 이러한 단순한 아키텍처로 인해 어떤 프로그래밍 언어 든지 자동화(빌드)할 수 있다.
-- 98p 소스셋의 특징 이해한 다음 정리
-- 자바 플러그인 기본 소스셋 : main / test
+- 자바 플러그인 기본 소스셋 : main / test, 소스셋별로 전용 태스크 제공
+- jcenter(https://brunch.co.kr/@nser789/1, bintray), mavenCentral
 
+### 태스크
+
+- compileJava, classes, clean, build
+- 태스크명이 기억하기 어려울수록 사용 빈도가 낮으므로 크게 신경 쓰지 않아도 된다.
+- 소스셋을 추가하면 소스셋 단위로 태스크가 자동으로 추가 => comPile<XXX>Java => compileQuerydslJava
+
+.
+- 규칙 및 속성 : 기본 설정 값이 있고, 필요한 경우 커스터마이징한다. 4.2.3 / 4.2.4
+- 전역변수(?) : project.docsDir
+- 지역변수(?) : project.main.java
 
 .
