@@ -1,1 +1,3 @@
-d
+- $gradle 실습(첫 시간 때 못했던 거)
+- gradle 기본 패키지 구성 gradle build --type java-library 보다 스프링 샘플 프로젝트를 받는게 더 나은 거 같다
+- 
